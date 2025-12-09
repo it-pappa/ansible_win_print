@@ -8,3 +8,6 @@
 ### Added:
 - Added new playbook example to README.md file
 - Added CHANGELOG
+
+### Removed:
+- Removed 'docs' directory and its files

@@ -25,4 +25,8 @@ repository: https://github.com/it-pappa/ansible_win_print
 documentation: https://github.com/it-pappa/ansible_win_print/blob/main/README.md
 issues: https://github.com/it-pappa/ansible_win_print/issues
 
-build_ignore: []
+build_ignore:
+- .gitignore
+- ~*.tar
+
+
