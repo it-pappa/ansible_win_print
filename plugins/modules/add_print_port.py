@@ -40,8 +40,15 @@ options:
 
   snmp:
     description:
-      - snmp
+      - snmp community string
     required: false
+
+  snmp_enabled:
+    description:
+      - Enable or disable SNMP
+    required: false
+    default: true
+    type: bool
     
   state:
     description:
@@ -52,10 +59,18 @@ author: Dan Eckholm // IT-Pappa
 '''
 
 EXAMPLES = r'''
-- name: "Install Printer port"
+- name: "Install Printer port with SNMP"
   add_print_port:
     port_address: "10.54.10.100"
     port_name: CEO_Printer
     snmp: public3
+    snmp_enabled: true
+    state: present
+
+- name: "Install Printer port without SNMP"
+  add_print_port:
+    port_address: "10.54.10.100"
+    port_name: CEO_Printer
+    snmp_enabled: false
     state: present
 '''
