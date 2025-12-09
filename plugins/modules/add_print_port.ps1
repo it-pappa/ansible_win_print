@@ -25,6 +25,7 @@ $diff_mode = Get-AnsibleParam -obj $params -name "_ansible_diff" -type "bool" -d
 
 $port_name = Get-AnsibleParam -obj $params -name "port_name" -type "str" -default "$port_address"
 $port_address = Get-AnsibleParam -obj $params -name "port_address" -type "str" -failifempty $true
+$snmp_enabled = Get-AnsibleParam -obj $params -name "snmp_enabled" -type "bool" -default $true
 $snmp = Get-AnsibleParam -obj $params -name "snmp" -type "str" -default "public"
 $protocol = Get-AnsibleParam -obj $params -name "protocol" -type "int" -default 1
 
@@ -44,9 +45,11 @@ function Add-PrinterPort()
     $newport.Protocol = $protocol
     $newport.HostAddress = $port_address
     $newport.PortNumber = 9100
-    $newport.SnmpEnabled = $true
-    $newport.SNMPCommunity = $snmp
-    $newport.SNMPDevIndex = 1
+    $newport.SnmpEnabled = $snmp_enabled
+    if ($snmp_enabled) {
+      $newport.SNMPCommunity = $snmp
+      $newport.SNMPDevIndex = 1
+    }
     $newport.Put()
 
     $result.changed = $true
